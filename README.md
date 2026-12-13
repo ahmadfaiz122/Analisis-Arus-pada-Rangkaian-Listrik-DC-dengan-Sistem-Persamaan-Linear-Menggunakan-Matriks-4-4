@@ -1,82 +1,114 @@
-# Dashboard SPL Arus Mesh DC
+# ⚡ Analisis Arus pada Rangkaian Listrik DC dengan Sistem Persamaan Linear Menggunakan Matriks 4×4
 
-Aplikasi ini menyelesaikan sistem persamaan linear (SPL) untuk menganalisis arus
-pada rangkaian listrik DC dengan empat arus mesh. Aplikasi dibuat menggunakan
-Streamlit, NumPy, dan Pandas.
+Dashboard interaktif untuk menghitung arus pada rangkaian listrik DC dengan memodelkannya sebagai **Sistem Persamaan Linear (SPL)** berukuran **4×4**, lalu menyelesaikannya menggunakan operasi matriks.
 
-## Fitur
+🔗 **Demo online:** [dashboard-spl.streamlit.app](https://dashboard-spl.streamlit.app/)
 
-- Menampilkan matriks koefisien, vektor tegangan, dan persamaan linear dalam
-  bentuk yang mudah dibaca.
-- Menyediakan nilai awal sesuai model pada dashboard.
-- Memungkinkan pengguna mengubah koefisien matriks dan tegangan melalui sidebar.
-- Menjalankan perhitungan setelah tombol **Hitung solusi SPL** ditekan.
-- Menampilkan arus mesh dalam Ampere dan miliampere, grafik arus, serta
-  pemeriksaan residual.
-- Menjelaskan apakah sistem memiliki solusi tunggal, solusi tidak tunggal,
-  atau tidak konsisten.
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 
-## Model awal
+---
 
-Dashboard menggunakan persamaan `A x = b` dengan:
+## 📖 Deskripsi
 
-```text
-Matriks koefisien A (Ω):
- 10  -2   0  -1
- -2  12  -3   0
-  0  -3  11  -2
- -1   0  -2   9
+Pada rangkaian listrik DC dengan beberapa loop, arus pada tiap cabang dapat ditentukan dengan menerapkan **Hukum Kirchhoff** (KCL dan KVL) dan **Hukum Ohm**. Penerapan hukum-hukum tersebut menghasilkan sistem persamaan linear yang dapat ditulis dalam bentuk matriks:
 
-Vektor tegangan b (V):
-12, 0, 6, 3
+```
+A · x = b
 ```
 
-Variabel `x₁`, `x₂`, `x₃`, dan `x₄` menyatakan arus pada empat mesh. Koefisien
-matriks merupakan resistansi dalam Ohm (Ω), sedangkan nilai pada `b` merupakan
-tegangan dalam Volt (V).
+| Simbol | Keterangan |
+|--------|------------|
+| `A` | Matriks koefisien 4×4 (berisi nilai hambatan) |
+| `x` | Vektor arus yang dicari (`I₁, I₂, I₃, I₄`) |
+| `b` | Vektor konstanta (berisi nilai sumber tegangan) |
 
-## Persiapan
+Proyek ini menyediakan dashboard agar proses pembentukan matriks dan penyelesaiannya dapat dilihat serta dicoba langsung tanpa perhitungan manual.
 
-Pastikan Python 3 sudah terpasang. Dari folder project, buat dan aktifkan
-virtual environment:
+## ✨ Fitur
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
+<!-- Sesuaikan daftar fitur berikut dengan isi aplikasi Anda -->
+- Input nilai hambatan (R) dan sumber tegangan (V) secara interaktif
+- Pembentukan matriks koefisien `A` dan vektor konstanta `b` 4×4
+- Penyelesaian SPL untuk mendapatkan arus `I₁` sampai `I₄`
+- Tampilan hasil perhitungan dalam bentuk tabel/visualisasi
+
+## 🧮 Dasar Teori
+
+1. **Hukum Ohm:** `V = I · R`
+2. **Hukum Kirchhoff I (KCL):** jumlah arus yang masuk ke suatu titik percabangan sama dengan jumlah arus yang keluar.
+3. **Hukum Kirchhoff II (KVL):** jumlah aljabar tegangan dalam satu loop tertutup sama dengan nol.
+4. **Sistem Persamaan Linear:** persamaan loop disusun menjadi sistem 4 persamaan dengan 4 variabel, lalu diselesaikan dalam bentuk matriks.
+
+### Metode Penyelesaian
+
+<!-- Hapus/sesuaikan metode yang tidak dipakai di kode Anda -->
+- Eliminasi Gauss / Gauss-Jordan
+- Aturan Cramer (determinan)
+- Invers matriks (`x = A⁻¹ · b`)
+
+## 🛠️ Teknologi
+
+- [Python](https://www.python.org/)
+- [Streamlit](https://streamlit.io/)
+- [NumPy](https://numpy.org/) <!-- sesuaikan dengan library yang dipakai -->
+
+## 🚀 Cara Menjalankan Secara Lokal
+
+1. **Clone repository**
+
+   ```bash
+   git clone https://github.com/ahmadfaiz122/Analisis-Arus-pada-Rangkaian-Listrik-DC-dengan-Sistem-Persamaan-Linear-Menggunakan-Matriks-4-4.git
+   cd Analisis-Arus-pada-Rangkaian-Listrik-DC-dengan-Sistem-Persamaan-Linear-Menggunakan-Matriks-4-4
+   ```
+
+2. **(Opsional) Buat virtual environment**
+
+   ```bash
+   python -m venv venv
+   source venv/bin/activate      # Linux/macOS
+   venv\Scripts\activate         # Windows
+   ```
+
+3. **Install dependensi**
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Jalankan aplikasi**
+
+   ```bash
+   streamlit run app.py
+   ```
+
+   <!-- Ganti app.py dengan nama file utama aplikasi Anda -->
+
+   Aplikasi akan terbuka di `http://localhost:8501`.
+
+## 📂 Struktur Repository
+
+<!-- Sesuaikan dengan struktur folder sebenarnya -->
+```
+.
+├── app.py              # File utama aplikasi Streamlit
+├── requirements.txt    # Daftar dependensi
+└── README.md           # Dokumentasi proyek
 ```
 
-Di Windows, aktifkan virtual environment dengan:
+## 💡 Contoh Penggunaan
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
+1. Buka [dashboard-spl.streamlit.app](https://dashboard-spl.streamlit.app/).
+2. Masukkan nilai hambatan dan sumber tegangan pada rangkaian.
+3. Lihat matriks `A` dan `b` yang terbentuk.
+4. Baca hasil arus `I₁` sampai `I₄` pada bagian hasil.
 
-Pasang dependensi aplikasi:
+## 👤 Penulis
 
-```bash
-python -m pip install streamlit numpy pandas
-```
+**Ahmad Faiz**
+GitHub: [@ahmadfaiz122](https://github.com/ahmadfaiz122)
 
-## Menjalankan aplikasi
+## 📄 Lisensi
 
-Jalankan perintah berikut dari folder yang berisi file dashboard:
-
-```bash
-streamlit run dashboard_spl_arus_mesh_dc.py
-```
-
-Streamlit akan membuka aplikasi di browser. Jika browser tidak terbuka otomatis,
-buka alamat lokal yang ditampilkan di terminal.
-
-## Cara menggunakan
-
-1. Tinjau matriks koefisien dan vektor tegangan yang ditampilkan.
-2. Untuk mengganti nilai, aktifkan **Edit nilai matriks dan tegangan** di sidebar,
-   lalu masukkan koefisien matriks dan nilai tegangan yang diinginkan.
-3. Tekan **Hitung solusi SPL** untuk memulai perhitungan.
-4. Baca hasil arus tiap mesh dan tabel verifikasi. Residual yang mendekati nol
-   menunjukkan bahwa hasil memenuhi sistem persamaan yang dimasukkan.
-
-Perhitungan solusi numerik menggunakan `numpy.linalg`. Aplikasi ini merupakan
-alat bantu komputasi; langkah penyelesaian manual seperti OBE/RREF tetap dapat
-dijelaskan secara terpisah dalam laporan.
+<!-- Tambahkan lisensi jika ada, misalnya MIT -->
+Proyek ini dibuat untuk keperluan pembelajaran.
