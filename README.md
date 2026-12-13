@@ -103,10 +103,13 @@ Proyek ini menyediakan dashboard agar proses pembentukan matriks dan penyelesaia
 3. Lihat matriks `A` dan `b` yang terbentuk.
 4. Baca hasil arus `I₁` sampai `I₄` pada bagian hasil.
 
-## 👤 Penulis
+## 👤 Identitas Penyusun
 
-**Ahmad Faiz**
-GitHub: [@ahmadfaiz122](https://github.com/ahmadfaiz122)
+| Nama | NIM |
+|--------|------------|
+| **Ahmad Faiz Abdillah** | 26032014016 |
+| **Mohammad Nauval Fardhani Bonenehu** | 26032014072 |
+| **Abigail Theresia Hutabarat** | 26032014041 |
 
 ## 📄 Lisensi
 
